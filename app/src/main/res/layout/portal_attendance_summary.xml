@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_portal_nav" android:gravity="center_vertical" android:padding="16dp" android:minHeight="110dp">
+ <com.kdss.portal.AttendanceRingView android:id="@+id/attendanceRing" android:layout_width="80dp" android:layout_height="80dp"/>
+ <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Attendance Overview" android:textColor="#171744" android:textSize="17sp" android:textStyle="bold"/>
+  <TextView android:id="@+id/attendanceSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Term performance" android:textSize="14sp" android:textColor="#667085"/>
+  <TextView android:id="@+id/attendanceStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:textColor="#18784B" android:textStyle="bold" android:textSize="13sp"/>
+ </LinearLayout>
+ <ImageView android:id="@+id/attendanceArrow" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_chevron" android:importantForAccessibility="no"/>
+</LinearLayout>

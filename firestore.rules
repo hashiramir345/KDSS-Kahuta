@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Android uses authenticated callable functions. The Admin SDK bypasses these
+    // rules, so functions/access.js and handler-level validation are mandatory.
+    // Never enable broad direct reads or writes to bypass login or App Check.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

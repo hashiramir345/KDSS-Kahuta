@@ -1,0 +1,328 @@
+TAP version 13
+# Subtest: student reads own attendance
+ok 1 - student reads own attendance
+  ---
+  duration_ms: 1.141102
+  type: 'test'
+  ...
+# Subtest: student cannot read another student
+ok 2 - student cannot read another student
+  ---
+  duration_ms: 0.143406
+  type: 'test'
+  ...
+# Subtest: parent reads linked child
+ok 3 - parent reads linked child
+  ---
+  duration_ms: 0.090377
+  type: 'test'
+  ...
+# Subtest: parent denied unrelated child
+ok 4 - parent denied unrelated child
+  ---
+  duration_ms: 0.078628
+  type: 'test'
+  ...
+# Subtest: student cannot read unpublished results
+ok 5 - student cannot read unpublished results
+  ---
+  duration_ms: 0.174694
+  type: 'test'
+  ...
+# Subtest: parent cannot read unpublished results
+ok 6 - parent cannot read unpublished results
+  ---
+  duration_ms: 0.085018
+  type: 'test'
+  ...
+# Subtest: teacher can read assigned class attendance
+ok 7 - teacher can read assigned class attendance
+  ---
+  duration_ms: 0.130307
+  type: 'test'
+  ...
+# Subtest: teacher denied unassigned class attendance
+ok 8 - teacher denied unassigned class attendance
+  ---
+  duration_ms: 0.076175
+  type: 'test'
+  ...
+# Subtest: teacher denied unassigned subject results
+ok 9 - teacher denied unassigned subject results
+  ---
+  duration_ms: 0.253392
+  type: 'test'
+  ...
+# Subtest: teacher reads assigned subject results
+ok 10 - teacher reads assigned subject results
+  ---
+  duration_ms: 0.319472
+  type: 'test'
+  ...
+# Subtest: teacher denied financial records
+ok 11 - teacher denied financial records
+  ---
+  duration_ms: 0.130497
+  type: 'test'
+  ...
+# Subtest: student denied salary records
+ok 12 - student denied salary records
+  ---
+  duration_ms: 0.068032
+  type: 'test'
+  ...
+# Subtest: parent denied salary records
+ok 13 - parent denied salary records
+  ---
+  duration_ms: 0.053822
+  type: 'test'
+  ...
+# Subtest: ordinary admin denied salary records
+ok 14 - ordinary admin denied salary records
+  ---
+  duration_ms: 0.724083
+  type: 'test'
+  ...
+# Subtest: financial admin authorized
+ok 15 - financial admin authorized
+  ---
+  duration_ms: 0.083085
+  type: 'test'
+  ...
+# Subtest: ordinary admin denied fee edits
+ok 16 - ordinary admin denied fee edits
+  ---
+  duration_ms: 0.08607
+  type: 'test'
+  ...
+# Subtest: financial admin authorized fee edits
+ok 17 - financial admin authorized fee edits
+  ---
+  duration_ms: 0.054562
+  type: 'test'
+  ...
+# Subtest: student cannot change marks
+ok 18 - student cannot change marks
+  ---
+  duration_ms: 0.042925
+  type: 'test'
+  ...
+# Subtest: parent cannot change marks
+ok 19 - parent cannot change marks
+  ---
+  duration_ms: 0.038738
+  type: 'test'
+  ...
+# Subtest: teacher can enter marks
+ok 20 - teacher can enter marks
+  ---
+  duration_ms: 0.038137
+  type: 'test'
+  ...
+# Subtest: teacher cannot manage school staff
+ok 21 - teacher cannot manage school staff
+  ---
+  duration_ms: 0.041182
+  type: 'test'
+  ...
+# Subtest: teacher cannot change fee records
+ok 22 - teacher cannot change fee records
+  ---
+  duration_ms: 0.038718
+  type: 'test'
+  ...
+# Subtest: guest sees published notice
+ok 23 - guest sees published notice
+  ---
+  duration_ms: 0.044136
+  type: 'test'
+  ...
+# Subtest: guest denied draft notice
+ok 24 - guest denied draft notice
+  ---
+  duration_ms: 0.03932
+  type: 'test'
+  ...
+# Subtest: guest denied academic records
+ok 25 - guest denied academic records
+  ---
+  duration_ms: 0.055564
+  type: 'test'
+  ...
+# Subtest: inactive student denied
+ok 26 - inactive student denied
+  ---
+  duration_ms: 0.046811
+  type: 'test'
+  ...
+# Subtest: unknown role denied
+ok 27 - unknown role denied
+  ---
+  duration_ms: 0.078999
+  type: 'test'
+  ...
+# Subtest: unknown module denied
+ok 28 - unknown module denied
+  ---
+  duration_ms: 0.041132
+  type: 'test'
+  ...
+# Subtest: student may submit work
+ok 29 - student may submit work
+  ---
+  duration_ms: 0.039189
+  type: 'test'
+  ...
+# Subtest: parent may not submit work
+ok 30 - parent may not submit work
+  ---
+  duration_ms: 0.039249
+  type: 'test'
+  ...
+# Subtest: student may not create assignments
+ok 31 - student may not create assignments
+  ---
+  duration_ms: 0.043205
+  type: 'test'
+  ...
+# Subtest: teacher may create assignments
+ok 32 - teacher may create assignments
+  ---
+  duration_ms: 0.038878
+  type: 'test'
+  ...
+# Subtest: admin cannot create assignments
+ok 33 - admin cannot create assignments
+  ---
+  duration_ms: 0.085348
+  type: 'test'
+  ...
+# Subtest: student reads own class
+ok 34 - student reads own class
+  ---
+  duration_ms: 0.154944
+  type: 'test'
+  ...
+# Subtest: student denied other class
+ok 35 - student denied other class
+  ---
+  duration_ms: 0.064177
+  type: 'test'
+  ...
+# Subtest: teacher reads assigned subject
+ok 36 - teacher reads assigned subject
+  ---
+  duration_ms: 0.054863
+  type: 'test'
+  ...
+# Subtest: teacher denied other subject
+ok 37 - teacher denied other subject
+  ---
+  duration_ms: 0.0464
+  type: 'test'
+  ...
+# Subtest: leave requests isolated by owner
+ok 38 - leave requests isolated by owner
+  ---
+  duration_ms: 0.049004
+  type: 'test'
+  ...
+# Subtest: leave owner allowed
+ok 39 - leave owner allowed
+  ---
+  duration_ms: 0.04649
+  type: 'test'
+  ...
+# Subtest: parent sees linked conversation
+ok 40 - parent sees linked conversation
+  ---
+  duration_ms: 0.052069
+  type: 'test'
+  ...
+# Subtest: parent denied unrelated conversation
+ok 41 - parent denied unrelated conversation
+  ---
+  duration_ms: 0.063736
+  type: 'test'
+  ...
+# Subtest: parent denied unlinked child conversation
+ok 42 - parent denied unlinked child conversation
+  ---
+  duration_ms: 0.044868
+  type: 'test'
+  ...
+# Subtest: teacher denied conversation outside assigned class
+ok 43 - teacher denied conversation outside assigned class
+  ---
+  duration_ms: 0.047912
+  type: 'test'
+  ...
+# Subtest: student denied teacher-parent chats
+ok 44 - student denied teacher-parent chats
+  ---
+  duration_ms: 0.040942
+  type: 'test'
+  ...
+# Subtest: admin denied teacher-parent chats
+ok 45 - admin denied teacher-parent chats
+  ---
+  duration_ms: 0.036505
+  type: 'test'
+  ...
+# Subtest: attendance excludes holidays and rounds percentage
+ok 46 - attendance excludes holidays and rounds percentage
+  ---
+  duration_ms: 0.747578
+  type: 'test'
+  ...
+# Subtest: missing data is not zero percent
+ok 47 - missing data is not zero percent
+  ---
+  duration_ms: 0.076185
+  type: 'test'
+  ...
+# Subtest: callable student/parent reads scope using trusted link, not spoofed client role
+ok 48 - callable student/parent reads scope using trusted link, not spoofed client role
+  ---
+  duration_ms: 11.650673
+  type: 'test'
+  ...
+# Subtest: callable guest receives only published notices
+ok 49 - callable guest receives only published notices
+  ---
+  duration_ms: 1.685623
+  type: 'test'
+  ...
+# Subtest: callable denies unauthorized writes, cross-class teacher writes and financial access
+ok 50 - callable denies unauthorized writes, cross-class teacher writes and financial access
+  ---
+  duration_ms: 5.347019
+  type: 'test'
+  ...
+# Subtest: callable authorized teacher marks attendance and duplicate key is stable
+ok 51 - callable authorized teacher marks attendance and duplicate key is stable
+  ---
+  duration_ms: 3.022642
+  type: 'test'
+  ...
+# Subtest: callable AI answer calculates attendance, deduplicates retries, and restores private history
+ok 52 - callable AI answer calculates attendance, deduplicates retries, and restores private history
+  ---
+  duration_ms: 3.455244
+  type: 'test'
+  ...
+# Subtest: callable quota rejects 31st attempted request without external model call
+ok 53 - callable quota rejects 31st attempted request without external model call
+  ---
+  duration_ms: 12.062985
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 110.638093

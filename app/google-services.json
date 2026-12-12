@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "731690926769",
+    "project_id": "kdss-school-management",
+    "storage_bucket": "kdss-school-management.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:731690926769:android:ad892955c77ecb924d9890",
+        "android_client_info": {
+          "package_name": "com.kdss.portal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAqBMQlT96mrfugvBFeD4NuRKQWxTV_-WE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_file": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

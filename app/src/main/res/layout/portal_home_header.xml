@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_portal_hero">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+  <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="3dp" android:background="@drawable/bg_portal_search" android:src="@drawable/kdss_logo_badge" android:scaleType="fitCenter" android:contentDescription="KDSS logo"/>
+  <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:orientation="vertical">
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="KDSS KAHUTA" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold"/>
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Official School Portal" android:textColor="#D2D2E7" android:textSize="13sp"/>
+  </LinearLayout>
+  <ImageButton android:id="@+id/homeBell" android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_bell" android:tint="#FFFFFF" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Notices and alerts"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/homeSearch" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="54dp" android:layout_marginTop="16dp" android:padding="14dp" android:gravity="center_vertical" android:background="@drawable/bg_portal_search" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:contentDescription="Search notices, subjects and more">
+  <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_search" android:tint="#667085" android:importantForAccessibility="no"/>
+  <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Search notices, subjects and more..." android:textColor="#667085" android:textSize="15sp"/>
+ </LinearLayout>
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Assalamu Alaikum!" android:textColor="#FFFFFF" android:textSize="23sp" android:textStyle="bold"/>
+ <TextView android:id="@+id/homeGreeting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Welcome to your school portal." android:textColor="#DBDBED" android:textSize="15sp"/>
+ <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="20dp" android:layout_marginBottom="16dp" android:background="#45456A"/>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+  <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_graduation" android:tint="#C5A253" android:importantForAccessibility="no"/>
+  <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="No Child Left Behind" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="18sp"/>
+ </LinearLayout>
+</LinearLayout>

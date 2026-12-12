@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KDSS Kahuta Portal</string>
+    <string name="kdss_full_name">Khudadad Schooling System Kahuta</string>
+    <string name="tagline">Official Portal • No Child Left Behind (Est. 2011)</string>
+    <string name="website_url">https://www.kdsskahuta.com/</string>
+</resources>

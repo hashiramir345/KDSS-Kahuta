@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.KDSSPortal" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/kdss_primary</item>
+        <item name="colorPrimaryVariant">@color/kdss_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/kdss_accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:windowBackground">@color/bg_light</item>
+    </style>
+
+    <style name="Theme.KDSSPortal.NoActionBar" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/kdss_primary</item>
+        <item name="colorPrimaryVariant">@color/kdss_primary_dark</item>
+    </style>
+</resources>

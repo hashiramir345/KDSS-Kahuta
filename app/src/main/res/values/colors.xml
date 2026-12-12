@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KDSS Portal AI Colors -->
+    <color name="kdss_primary">#171744</color>
+    <color name="kdss_primary_dark">#10102E</color>
+    <color name="kdss_accent">#252557</color>
+    <color name="kdss_student">#059669</color>
+    <color name="kdss_teacher">#D97706</color>
+    <color name="kdss_admin">#DC2626</color>
+    <color name="kdss_ai_purple">#7C3AED</color>
+    <color name="bg_light">#F4F5F9</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_dark">#0F172A</color>
+    <color name="text_muted">#475569</color>
+
+    <!-- UI Design Palette -->
+    <color name="black">#FF000000</color>
+    <color name="navy_primary">#171744</color>
+    <color name="navy_dark">#10102E</color>
+    <color name="navy_light">#252557</color>
+    <color name="navy_card">#252557</color>
+
+    <color name="accent_gold">#C5A253</color>
+    <color name="accent_gold_bg">#FFFBEB</color>
+    <color name="accent_yellow">#F59E0B</color>
+    <color name="accent_blue">#2563EB</color>
+    <color name="light_blue_bg">#EFF6FF</color>
+
+    <color name="bg_page">#F4F5F9</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#E2E8F0</color>
+
+    <color name="text_primary">#181A24</color>
+    <color name="text_secondary">#667085</color>
+    <color name="text_on_dark">#FFFFFF</color>
+
+    <color name="status_present">#24965D</color>
+    <color name="status_absent">#D64545</color>
+    <color name="status_holiday">#3B82F6</color>
+</resources>

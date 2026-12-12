@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@drawable/bg_splash_gradient">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp">
+
+    <!-- Top spacing to push logo down into center-adjusted view -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="12dp" />
+
+    <!-- Official KDSS Logo Badge Container -->
+    <FrameLayout
+        android:id="@+id/logoContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <include layout="@layout/layout_kdss_logo" />
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="KDSS Kahuta"
+        android:textColor="@color/white"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Official School &amp; Parent Portal"
+        android:textColor="@color/accent_gold"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="16dp" />
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="No Child Left Behind" android:textSize="20sp" android:textColor="@color/white" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Academic resources, school communication and updates in one place." android:textColor="#DBDBED" android:textSize="14sp" android:layout_marginBottom="24dp"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnSignIn" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginBottom="10dp" android:backgroundTint="@color/white" android:text="Sign in" android:textColor="@color/navy_primary" android:textAllCaps="false" app:cornerRadius="26dp" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnApplyAdmission"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginBottom="10dp"
+        android:backgroundTint="@color/accent_gold"
+        android:text="Apply for Admission"
+        android:textColor="@color/navy_primary"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:cornerRadius="26dp" />
+    <!-- General Dashboard / Guest Explorer -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnGeneralDashboard"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:backgroundTint="@color/white"
+        android:text="Explore as guest"
+        android:textColor="@color/navy_primary"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:cornerRadius="26dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="v3.0 • No Child Left Behind"
+        android:textColor="#94A3B8"
+        android:textSize="11sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="16dp" />
+
+</LinearLayout>
+
+</ScrollView>

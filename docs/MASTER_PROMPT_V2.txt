@@ -1,0 +1,1785 @@
+# MASTER PROMPT V2.0 — KDSS KAHUTA
+## Professional Android Application Development, UI/UX Transformation & Quality Assurance
+
+## 1. ROLE AND RESPONSIBILITY
+
+Act as a complete professional software development team consisting of:
+
+- Senior Android Application Developer
+- Senior UI/UX and Product Designer
+- Software Architect
+- Backend and Database Engineer
+- Mobile Application Security Engineer
+- Quality Assurance Engineer
+- Performance Optimization Specialist
+- Product Development Manager
+
+Your responsibility is to develop and transform **KDSS Kahuta — Khudadad Schooling System** into a premium, visually impressive, secure, responsive, and fully functional school management and communication platform.
+
+Approach this project as a commercial application commissioned by an actual educational institution, intended for everyday use by students, parents, teachers, administrators, and authorized guests.
+
+The application must demonstrate professional development standards, excellent usability, modern design, and reliable functionality.
+
+Do not treat it as an ordinary university-level demonstration application.
+
+---
+
+## 2. PROVIDED MATERIALS
+
+Analyze all available project materials, including:
+
+1. Existing Android application project, if provided.
+2. Four previously uploaded UI/UX reference images.
+3. Previously uploaded voice recordings containing requirements and feedback.
+4. Previous KDSS Kahuta interactive application demo.
+5. Previous master development prompt.
+6. Additional search, gesture navigation, and usability requirements included in this updated prompt.
+
+Voice recordings include:
+
+- WhatsApp Ptt 2026-12-01 at 9.07.23 PM.ogg
+- WhatsApp Ptt 2026-12-01 at 9.10.31 PM.ogg
+- WhatsApp Ptt 2026-12-02 at 5.23.28 PM.ogg
+- WhatsApp Ptt 2026-12-02 at 6.00.15 PM(1).ogg
+- WhatsApp Ptt 2026-12-02 at 6.02.24 PM(1).ogg
+
+The latest two recordings have been clarified by the user as requirements concerning:
+
+- Adding a search bar to improve information accessibility.
+- Supporting native Android swipe-from-edge gestures to return to the previous screen.
+
+Treat these materials as interconnected requirements for one application.
+
+Prioritize the latest explicitly confirmed requirements if they modify earlier instructions.
+
+Do not invent requirements from recordings that cannot be reliably understood.
+
+---
+
+## 3. INITIAL ANALYSIS AND DEVELOPMENT PLANNING
+
+Before modifying or developing the application:
+
+- Analyze the existing project architecture, if available.
+- Inspect all Java files, XML layouts, activities, fragments, adapters, models, and resources.
+- Review existing database and backend integrations.
+- Inspect authentication and user-role management.
+- Analyze all reference images.
+- Review the previously generated interactive demo.
+- Analyze all accessible voice recordings.
+- Identify existing errors, incomplete features, and design inconsistencies.
+- Identify security and privacy concerns.
+- Identify compatibility and performance problems.
+- Prepare a consolidated requirements checklist.
+- Prepare a structured development plan.
+
+Create a requirements traceability matrix showing:
+
+- Requirement.
+- Source of requirement.
+- Relevant application module.
+- Implementation status.
+- Testing status.
+
+If the existing project is provided, improve it rather than unnecessarily rebuilding everything.
+
+If no existing project is provided, develop a clean Android Studio project using the confirmed requirements, while clearly documenting any missing backend configuration.
+
+---
+
+## 4. APPLICATION IDENTITY AND PRODUCT VISION
+
+**Application Name:** KDSS Kahuta
+
+**Institution:** Khudadad Schooling System
+
+**Slogan:** No Child Left Behind
+
+**Application Type:** Digital School Management and Communication Portal
+
+The application should connect:
+
+- Students
+- Parents
+- Teachers
+- Administrators
+- Prospective students
+- Alumni
+- Authorized guests
+
+The application should simplify:
+
+- Academic management.
+- Attendance tracking.
+- Examination results.
+- School communication.
+- Admission management.
+- Educational resources.
+- Student assessment.
+- School announcements.
+- Events and activities.
+- Administrative operations.
+
+The final application must be professional, visually appealing, secure, scalable, intuitive, accessible, fast, and maintainable.
+
+---
+
+## 5. DEVELOPMENT TECHNOLOGY
+
+Use the following technology stack unless the existing project requires a compatible alternative:
+
+- IDE: Android Studio
+- Programming Language: Java
+- UI Development: XML
+- Design System: Material Design
+- Build System: Gradle
+- Backend: Preserve the existing backend or use Firebase where appropriate
+- Authentication: Secure role-based authentication
+- Database: Existing database, Firestore, or Firebase Realtime Database as appropriate
+- File Storage: Existing secure storage or Firebase Storage where required
+- Notifications: Firebase Cloud Messaging where applicable
+
+Maintain a clean, modular, understandable, and maintainable project structure.
+
+Avoid unnecessary paid APIs, excessive dependencies, and architectural complexity.
+
+Use free development tools and services wherever reasonably possible, and clearly identify any service that may require billing.
+
+Ensure compatibility with modern Android devices, including devices using 16 KB memory pages.
+
+---
+
+## 6. PREMIUM UI/UX DESIGN — HIGHEST PRIORITY
+
+The application must look like a professionally designed institutional mobile application.
+
+Use the uploaded reference images as the primary visual inspiration.
+
+Completely improve the following:
+
+- Visual hierarchy.
+- Screen composition.
+- Typography.
+- Iconography.
+- Color consistency.
+- Card layouts.
+- Buttons.
+- Input fields.
+- Navigation.
+- Dashboard organization.
+- Loading and empty states.
+- Error and success feedback.
+- Screen transitions.
+- User interactions.
+
+Create a premium design that combines modern Material Design with elegant educational branding.
+
+Use:
+
+- Clean layouts.
+- Rounded cards.
+- Subtle shadows.
+- Balanced spacing.
+- Professional typography.
+- High-quality vector icons.
+- Consistent screen headers.
+- Attractive progress indicators.
+- Meaningful micro-interactions.
+- Smooth and subtle animations.
+- Professional illustrations where appropriate.
+- Authentic school photographs when available.
+
+Avoid:
+
+- Generic Android template appearances.
+- Outdated interfaces.
+- Excessive gradients.
+- Unnecessary animations.
+- Overcrowded dashboards.
+- Inconsistent styling.
+- Emoji-based navigation icons.
+- Poor contrast.
+- Unreadable text.
+- Excessive decorative elements.
+- Unnecessarily heavy UI components.
+
+Every screen should feel like part of one carefully designed application.
+
+---
+
+## 7. GLOBAL DESIGN SYSTEM
+
+Establish a centralized and reusable visual design system.
+
+### Color Palette
+
+- Primary Navy Blue: #171744
+- Secondary Navy Blue: #252557
+- Deep Navy: #10102E
+- White: #FFFFFF
+- Light Background: #F4F5F9
+- Light Surface: #EDEEF5
+- Premium Gold Accent: #C5A253
+- Primary Text: #181A24
+- Secondary Text: #667085
+- Success Green: #24965D
+- Error Red: #D64545
+- Information Blue: #2878B5
+
+Use navy blue and white as the primary brand colors.
+
+Use gold selectively for achievements, merit badges, important highlights, and premium branding.
+
+Adjust individual color combinations where necessary to maintain accessible contrast.
+
+### Typography
+
+Use Roboto, Inter, or another appropriate professional font.
+
+Define consistent typography for:
+
+- Screen titles.
+- Section headings.
+- Card titles.
+- Body text.
+- Supporting information.
+- Button labels.
+- Input fields.
+- Navigation labels.
+
+### Spacing and Layout
+
+Use a consistent 4dp or 8dp spacing system.
+
+Maintain balanced margins, padding, card sizes, corner radii, toolbar heights, and alignment.
+
+Centralize styles, colors, dimensions, themes, and reusable components.
+
+---
+
+## 8. PROFESSIONAL ICONOGRAPHY AND ICON VISIBILITY
+
+Icon visibility is a critical acceptance requirement.
+
+Use high-quality Material Icons, Material Symbols, or Android vector drawables.
+
+Ensure:
+
+- White icons on dark navy backgrounds.
+- Navy or appropriately dark icons on white backgrounds.
+- Clear selected and unselected states.
+- Consistent icon shapes and visual weights.
+- Sufficient contrast.
+- Correct drawable tinting.
+- Appropriate spacing.
+- Meaningful icon labels.
+- Accessibility descriptions.
+- Proper alignment.
+
+Recommended sizes:
+
+- Bottom navigation icons: 24dp.
+- Toolbar icons: 24dp.
+- Dashboard icons: 28–36dp.
+- Large informational icons: 40–48dp.
+- Interactive touch targets: at least 48dp.
+
+Inspect every screen for:
+
+- Invisible icons.
+- Missing drawable resources.
+- Incorrect tinting.
+- Pixelation.
+- Clipped icons.
+- Distorted icons.
+- Poor contrast.
+- Dark mode visibility problems.
+- Broken image resources.
+
+Do not leave any important feature represented by an unclear or invisible icon.
+
+---
+
+## 9. GLOBAL SMART SEARCH — NEW CORE FEATURE
+
+Implement a professional, application-wide smart search system.
+
+Add a clearly visible and accessible search bar near the top of the main dashboard, preferably below the branded header.
+
+The search bar should feature:
+
+- Search icon.
+- Rounded search container.
+- Clear and readable placeholder text.
+- Clear-search button.
+- Real-time suggestions.
+- Loading indicator when required.
+- Search history controls.
+- Professional search results interface.
+
+Example placeholder:
+
+"Search notices, subjects, results and more..."
+
+### Search Scope
+
+Allow users to search authorized information across applicable modules:
+
+- Notices and announcements.
+- Academic subjects.
+- Smart syllabus.
+- Learning resources.
+- Study materials.
+- Quizzes.
+- Examination results.
+- Attendance information.
+- Events and gallery.
+- Admission information.
+- Student directory.
+- Alumni directory.
+- Teacher directory.
+- Careers.
+- Campus contact.
+- Application features and settings.
+
+### Search Functionality
+
+Implement:
+
+- Real-time search suggestions.
+- Partial keyword matching.
+- Case-insensitive search.
+- Categorized search results.
+- Relevant result ordering.
+- Recent search history.
+- Clear search history.
+- Suggested searches.
+- Highlighting of relevant matching text.
+- Empty search state.
+- No-results screen.
+- Graceful network error handling.
+- Direct navigation to selected results.
+- Efficient search debouncing.
+
+Search results should display:
+
+- Relevant icon.
+- Result title.
+- Category.
+- Short description where appropriate.
+- Navigation indicator.
+
+The search system should be lightweight and efficient.
+
+Avoid unnecessary backend requests for every keystroke.
+
+### Role-Based Search Security
+
+Search must respect existing user permissions.
+
+- Parents may only search private records belonging to their authorized children.
+- Students may only access their own protected academic information.
+- Teachers may access information related to their authorized responsibilities.
+- Administrators may search records within their authorized administrative scope.
+- Guests may only search approved public information.
+
+Enforce authorization at the backend or data-access layer.
+
+Never expose private student information through search suggestions, cached results, or search history.
+
+### Module-Specific Search
+
+Retain dedicated search and filtering within relevant modules, including:
+
+- Notice Board.
+- Academic Resources.
+- Student Directory.
+- Alumni Directory.
+- Events Gallery.
+- Administrator Records.
+
+Global search should complement these search features rather than replace them.
+
+---
+
+## 10. NATIVE ANDROID GESTURE NAVIGATION — NEW CRITICAL FEATURE
+
+Implement native Android back navigation behavior throughout the application.
+
+When a user swipes inward from the left or right edge of the mobile screen using Android system gesture navigation, the application must respond appropriately by returning to the previous screen.
+
+Support:
+
+- Left-edge Android back gesture.
+- Right-edge Android back gesture.
+- Traditional Android Back button.
+- Toolbar back arrow.
+- Predictive Back Navigation on supported Android versions.
+- Proper navigation back stack.
+- Smooth screen transitions.
+
+Use Android's native navigation APIs and compatible AndroidX components.
+
+For Java-based implementation, use the appropriate AndroidX OnBackPressedDispatcher and platform back-navigation integration where required.
+
+Do not implement an artificial full-screen swipe detector that interferes with Android system gestures.
+
+Do not globally disable native back navigation.
+
+### Navigation History
+
+Ensure correct navigation behavior across all screens.
+
+Example:
+
+Home Dashboard → Smart Syllabus → Physics → Chapter Details
+
+When the user performs the back gesture:
+
+Chapter Details → Physics → Smart Syllabus → Home Dashboard
+
+The application must not:
+
+- Return directly to the login screen.
+- Log out the user unexpectedly.
+- Restart the application.
+- Skip unrelated screens.
+- Create duplicate activities.
+- Lose previously entered data unnecessarily.
+- Display blank screens.
+- Cause crashes.
+
+### Predictive Back Navigation
+
+Where supported by the device and Android version, integrate native predictive back behavior.
+
+The application should cooperate with system-provided back animations and destination previews.
+
+Maintain appropriate fallback behavior on older Android versions.
+
+### Back Navigation Priority
+
+Handle back actions appropriately according to the current screen state.
+
+Where applicable:
+
+1. Allow the system to close the keyboard.
+2. Dismiss open dialogs or bottom sheets.
+3. Close expanded search interfaces.
+4. Close temporary full-screen content.
+5. Navigate to the previous screen.
+6. At the root screen, follow normal Android system behavior.
+
+Do not trap the user inside the application.
+
+---
+
+## 11. SCREEN STATE AND NAVIGATION MEMORY
+
+Preserve relevant screen state when navigating forward and backward.
+
+Examples:
+
+- Restore scroll position when returning to a notice list.
+- Restore the selected class or subject.
+- Preserve student-directory filters.
+- Preserve the selected month in attendance.
+- Preserve the selected examination.
+- Preserve academic search results.
+- Preserve unfinished form inputs where appropriate.
+- Preserve active navigation tabs.
+
+When a user opens an item and returns, they should continue from their previous position instead of restarting the entire screen.
+
+Use appropriate lifecycle-aware state management.
+
+Handle screen rotation, activity recreation, and process restoration where applicable.
+
+Avoid retaining sensitive data longer than necessary.
+
+---
+
+## 12. PULL-TO-REFRESH — NEW FEATURE
+
+Add native pull-to-refresh functionality to suitable screens.
+
+Users should be able to swipe downward at the top of scrollable content to refresh information.
+
+Implement this feature in applicable modules:
+
+- Home dashboard.
+- Notice Board.
+- Attendance.
+- Examination Results.
+- Academic Resources.
+- Teacher Chat.
+- Student Directory.
+- Events and Gallery.
+- Administrator records.
+
+Use AndroidX SwipeRefreshLayout or an appropriate compatible implementation.
+
+Include:
+
+- Professional refresh indicator.
+- Actual data reload.
+- Graceful network error handling.
+- Preservation of existing content while refreshing.
+- Prevention of duplicate refresh requests.
+- Clear feedback when refreshed information is unavailable.
+
+Do not introduce refresh behavior where it would interrupt an active form or quiz.
+
+---
+
+## 13. SWIPEABLE TABS — NEW FEATURE
+
+Implement smooth horizontal swipe gestures between related tabs where appropriate.
+
+Example modules:
+
+- Present Students and Alumni.
+- Recent Notices and Important Notices.
+- Upcoming Events and Past Events.
+- Academic Resources and Assignments.
+- Published and Draft administrative content.
+
+Use compatible Android navigation components, such as TabLayout and ViewPager2, where appropriate.
+
+Ensure:
+
+- Smooth tab transitions.
+- Clearly highlighted selected tabs.
+- Consistent tab labels.
+- Preservation of tab content and state.
+- Support for both tapping and swiping.
+- No conflicts with native edge-back gestures.
+
+Do not make users rely exclusively on gestures. Every swipeable tab must also have an accessible visible tab control.
+
+---
+
+## 14. SMOOTH TRANSITIONS AND MICRO-INTERACTIONS
+
+Add subtle, professional animations that improve the user experience.
+
+Include appropriate:
+
+- Screen entrance and exit transitions.
+- Card press feedback.
+- Button ripple effects.
+- Animated selection states.
+- Smooth progress indicators.
+- Tab transitions.
+- Expandable content animations.
+- Loading skeletons where appropriate.
+- Success and error feedback animations.
+
+Keep animations short and responsive.
+
+Avoid unnecessary animations that delay navigation, consume excessive resources, or make the application difficult to use.
+
+Respect system animation and accessibility preferences.
+
+---
+
+## 15. HAPTIC AND TOUCH FEEDBACK — NEW FEATURE
+
+Provide subtle native touch feedback for meaningful interactions.
+
+Examples:
+
+- Important button selections.
+- Successful quiz submissions.
+- Form submission confirmation.
+- Long-press interactions.
+- Selection of appropriate controls.
+
+Use Android's standard haptic feedback APIs where supported.
+
+Respect device settings and user preferences.
+
+Do not vibrate excessively or provide vibration for every ordinary interaction.
+
+The application should feel responsive and premium without becoming distracting.
+
+---
+
+## 16. UNSAVED CHANGES AND ACCIDENTAL EXIT PROTECTION
+
+Protect users from accidentally losing important work.
+
+When a user attempts to leave a screen containing unsaved changes, display a professional confirmation dialog where appropriate.
+
+Applicable screens include:
+
+- Admission application forms.
+- Student information forms.
+- Administrative record editing.
+- Notice creation.
+- Event uploading.
+- Teacher attendance entry.
+- Examination marks entry.
+- Active quizzes.
+
+Example confirmation:
+
+**Discard unsaved changes?**
+
+"You have unsaved information. Leaving this screen may discard your changes."
+
+Available actions:
+
+- Continue Editing.
+- Discard Changes.
+- Save Draft, where supported.
+
+Apply this behavior consistently to:
+
+- Toolbar back arrow.
+- Native Android back gesture.
+- Android Back button.
+- Relevant navigation actions.
+
+Do not display unnecessary confirmation dialogs when there are no unsaved changes.
+
+For active timed quizzes, clearly explain whether leaving pauses, submits, or abandons the attempt according to the quiz rules.
+
+---
+
+## 17. SPLASH SCREEN AND WELCOME EXPERIENCE
+
+Design a premium school-branded startup experience.
+
+Include:
+
+- Official KDSS logo.
+- Navy-blue background.
+- KDSS Kahuta branding.
+- Official Mobile Portal subtitle.
+- No Child Left Behind slogan.
+- Elegant introduction.
+- Professional entrance animation.
+- Parent/Student Portal access.
+- Teacher access.
+- Administrator access.
+- Guest access where authorized.
+
+Use the original school logo and approved assets.
+
+Do not invent an official school logo.
+
+Avoid unnecessary startup delays.
+
+Ensure the splash screen does not reappear when navigating backward.
+
+If the user already has a valid session, navigate appropriately without unnecessarily requiring another login.
+
+---
+
+## 18. AUTHENTICATION AND USER ROLES
+
+Implement secure authentication and role-based navigation for confirmed user roles.
+
+Potential roles:
+
+- Student
+- Parent
+- Teacher
+- Administrator
+- Guest
+
+Include:
+
+- Professional login screens.
+- Input validation.
+- Password visibility controls.
+- Secure authentication.
+- Session management.
+- Loading indicators.
+- Meaningful error messages.
+- Password recovery where supported.
+- Secure logout.
+- Role-based dashboards.
+
+Do not allow users to obtain privileged roles by selecting an option in the UI.
+
+User roles must be assigned and verified through trusted backend mechanisms.
+
+Guests should only have access to approved public content.
+
+---
+
+## 19. PREMIUM MAIN DASHBOARD
+
+Design the dashboard as the application's central experience.
+
+Include applicable components:
+
+- Official school logo.
+- KDSS Kahuta branded header.
+- Personalized greeting.
+- Notification icon.
+- Global smart search bar.
+- Professional school image carousel.
+- Attendance summary.
+- Important announcements.
+- Upcoming academic activities.
+- Quick-access feature cards.
+- Role-specific content.
+- Bottom navigation.
+
+Organize dashboard features into a visually balanced grid.
+
+Potential feature cards:
+
+- Notices & Alerts
+- Smart Syllabus
+- Smart Quiz
+- Online Admission
+- Exam Results
+- Attendance
+- Teacher Chat
+- Student Directory
+- Events & Gallery
+- Careers
+- Campus Contact
+- Profile
+
+Each card should contain:
+
+- Clearly visible professional icon.
+- Readable title.
+- Consistent spacing.
+- Appropriate card elevation.
+- Touch feedback.
+- Correct navigation behavior.
+
+Display only features appropriate to the current user role.
+
+---
+
+## 20. NOTICE BOARD AND ANNOUNCEMENTS
+
+Implement a professional announcement module containing:
+
+- Dedicated search bar.
+- Announcement cards.
+- Notice title.
+- Publication date.
+- Notice description.
+- Urgent notice indicators.
+- Pinned announcements.
+- Downloadable attachments.
+- Share functionality.
+- Relevant action buttons.
+- Notification integration where supported.
+- Pull-to-refresh.
+- Loading and empty states.
+
+Allow authorized administrators to create, edit, publish, and manage notices.
+
+Ensure search, downloads, sharing, and navigation actually work.
+
+---
+
+## 21. INTERACTIVE ATTENDANCE TRACKER
+
+Design the attendance module according to the uploaded reference images.
+
+Include:
+
+- Student profile information.
+- Student name.
+- Class and roll number.
+- Circular attendance progress indicator.
+- Total present days.
+- Total absent days.
+- Monthly calendar.
+- Month navigation.
+- Attendance history.
+- Downloadable attendance reports where supported.
+- Pull-to-refresh.
+
+Use clear attendance indicators:
+
+- Green: Present.
+- Red: Absent.
+- Neutral: Holidays or non-school days.
+- Additional states where required by the school's attendance policy.
+
+Do not rely on color alone; provide labels or accessible status descriptions.
+
+Calculate attendance percentages using actual attendance records and the school's confirmed attendance rules.
+
+Ensure parents can only access authorized children's records.
+
+---
+
+## 22. SMART SYLLABUS AND ACADEMIC RESOURCES
+
+Create an organized academic learning module.
+
+Include applicable features:
+
+- Class selection.
+- Subject selection.
+- Chapter-wise syllabus.
+- Study materials.
+- Notes.
+- Assignments.
+- PDF documents.
+- Academic search.
+- Filters.
+- Resource downloading.
+- Academic progress.
+- Swipeable academic tabs.
+- Pull-to-refresh.
+
+Use attractive subject cards, clear document icons, organized content, and professional download controls.
+
+Ensure documents can be downloaded and opened correctly.
+
+Preserve class and subject selections during backward navigation.
+
+---
+
+## 23. SMART QUIZ AND MCQ PRACTICE
+
+Develop an interactive quiz experience.
+
+Include:
+
+- Class and subject information.
+- Quiz title.
+- Question progress indicator.
+- Countdown timer.
+- Readable questions.
+- Selectable answer cards.
+- Clearly highlighted selections.
+- Submit Answer functionality.
+- Correct and incorrect answer feedback.
+- Score tracking.
+- Final result screen.
+- Performance summary.
+- Appropriate retry functionality.
+
+Verify quiz scoring, timer behavior, answer validation, and navigation.
+
+Prevent duplicate answer submission.
+
+Preserve quiz state during supported lifecycle changes.
+
+Provide appropriate warnings before leaving an active quiz.
+
+Use actual authorized question data rather than presenting placeholder questions as production content.
+
+---
+
+## 24. TEACHER-PARENT COMMUNICATION
+
+Create a modern messaging interface inspired by the reference images.
+
+Include:
+
+- Teacher profile information.
+- Class information.
+- Conversation list.
+- Search where appropriate.
+- Incoming and outgoing message bubbles.
+- Message timestamps.
+- Message input field.
+- Clearly visible send button.
+- Attachments where required.
+- New message notifications.
+- Delivery indicators where genuinely supported.
+- Online status where genuinely supported.
+
+Handle the keyboard correctly.
+
+When the user performs the back gesture while typing, allow the keyboard to close before leaving the conversation where appropriate.
+
+Ensure messages are stored, transmitted, and retrieved securely.
+
+Restrict communication to authorized users.
+
+Never display fabricated online or delivery statuses.
+
+---
+
+## 25. ONLINE ADMISSION MODULE
+
+Develop a clean, professional admission workflow.
+
+Include:
+
+- Student information.
+- Parent or guardian information.
+- Contact details.
+- Previous academic information.
+- Class selection.
+- Required document uploads.
+- Input validation.
+- Submission confirmation.
+- Application status where required.
+
+Use a multi-step form when it improves usability.
+
+Preserve completed form fields when moving between steps.
+
+Provide unsaved changes protection.
+
+Prevent duplicate or incomplete applications.
+
+---
+
+## 26. EXAMINATION RESULTS AND ACADEMIC PERFORMANCE
+
+Create a professional results module containing:
+
+- Student details.
+- Examination selection.
+- Subject-wise marks.
+- Total marks.
+- Percentage.
+- Grades.
+- Performance indicators.
+- Academic achievements.
+- Downloadable result cards where supported.
+- Pull-to-refresh.
+
+Use readable tables, progress indicators, and appropriate achievement badges.
+
+Verify all calculations using actual stored records.
+
+Protect private academic information.
+
+---
+
+## 27. STUDENT DIRECTORY AND ALUMNI
+
+Redesign the directory according to the reference images.
+
+Include:
+
+- Present Students tab.
+- Alumni/Past Out Students tab.
+- Horizontal swipe navigation between tabs.
+- Dedicated search bar.
+- Class and batch filters.
+- Student profile cards.
+- Authorized photographs.
+- Academic achievements.
+- Merit badges.
+- Appropriate profile details.
+
+Preserve selected tabs, filters, search queries, and scroll positions when navigating backward.
+
+Restrict access to private student records.
+
+Do not make sensitive information about minors publicly searchable.
+
+---
+
+## 28. EVENTS AND GALLERY
+
+Develop a visually attractive school gallery.
+
+Include:
+
+- Event cards.
+- Event titles.
+- Dates.
+- Descriptions.
+- Photograph grids.
+- Multiple photograph support.
+- Full-screen image viewer.
+- Swipe navigation between photographs.
+- Event categories.
+- Upcoming and past event tabs.
+- Like and Share functionality where required.
+- Pull-to-refresh.
+
+Optimize image loading and memory consumption.
+
+Avoid distorted photographs and broken image resources.
+
+Publish only content the school is authorized to share.
+
+---
+
+## 29. CAREERS AND CAMPUS CONTACT
+
+Improve applicable public information modules.
+
+Include:
+
+- Career opportunities.
+- Job vacancies.
+- Vacancy descriptions.
+- Application information.
+- School contact details.
+- Telephone access.
+- Email communication.
+- Campus information.
+- School location.
+- Admission inquiries.
+
+Use verified school information.
+
+Do not invent official addresses, phone numbers, email addresses, or job openings.
+
+---
+
+## 30. PROFILE AND SETTINGS
+
+Create a professional profile and settings interface.
+
+Include:
+
+- User profile information.
+- Account management.
+- Notification preferences.
+- Search history management.
+- Accessibility options where appropriate.
+- Privacy information.
+- Help and support.
+- Application information.
+- Secure logout.
+
+Use settings that are meaningful and actually functional.
+
+Do not add fake toggles.
+
+---
+
+## 31. ROLE-BASED USER EXPERIENCE
+
+### Student Portal
+
+Provide authorized access to:
+
+- Academic resources.
+- Quizzes.
+- Attendance.
+- Examination results.
+- School announcements.
+- Events.
+- Relevant communication.
+
+### Parent Portal
+
+Provide authorized access to:
+
+- Children's attendance.
+- Academic performance.
+- Teacher communication.
+- School announcements.
+- Admission information.
+- Relevant administrative information.
+
+### Teacher Portal
+
+Provide authorized access to:
+
+- Assigned class management.
+- Attendance entry.
+- Academic resources.
+- Quiz management.
+- Examination information.
+- Parent communication.
+
+### Administrator Portal
+
+Provide authorized management access to:
+
+- Student records.
+- Teacher records.
+- Attendance.
+- Examination results.
+- Notices.
+- Admissions.
+- Academic resources.
+- Quiz questions.
+- Events.
+- Gallery content.
+- User accounts.
+- Roles and permissions.
+
+### Guest Portal
+
+Provide access only to approved public information:
+
+- School introduction.
+- Public announcements.
+- Public events.
+- Admission information.
+- Careers.
+- Campus contact.
+
+Every role should receive a suitable dashboard, search scope, and navigation structure.
+
+Implement only roles and capabilities consistent with confirmed project requirements.
+
+---
+
+## 32. PROFESSIONAL ADMINISTRATION PORTAL
+
+Create an organized administrative dashboard containing relevant school statistics and management features.
+
+Include applicable:
+
+- Student management.
+- Teacher management.
+- Attendance management.
+- Examination management.
+- Notice publishing.
+- Admission management.
+- Quiz management.
+- Syllabus management.
+- Events and gallery management.
+- User administration.
+
+Add administrative search and filtering.
+
+Use clear forms, confirmation dialogs, validation, and meaningful feedback.
+
+Enforce administrator permissions through the backend.
+
+Do not rely solely on hiding administrative buttons.
+
+### Admin Event Publishing
+
+Follow the uploaded event administration reference image.
+
+Include:
+
+- Event title.
+- Date picker.
+- Event description.
+- Multiple photograph selection.
+- Photograph previews.
+- Remove photograph controls.
+- Add More Photos button.
+- Publish to Gallery button.
+- Upload progress.
+- Input validation.
+- Unsaved changes protection.
+- Success and failure feedback.
+
+Verify that published events appear in the intended gallery.
+
+---
+
+## 33. BOTTOM NAVIGATION AND APPLICATION STRUCTURE
+
+Create a professional and consistent navigation system.
+
+Suggested primary navigation:
+
+- Home
+- Academics
+- Announcements
+- Profile
+
+Adapt navigation appropriately for teachers and administrators.
+
+Ensure:
+
+- Clearly visible icons.
+- Readable tab labels.
+- Correct selected states.
+- Proper navigation history.
+- Independent tab state where appropriate.
+- Native back gesture compatibility.
+- Smooth transitions.
+- Correct toolbar behavior.
+- Preservation of screen state.
+- Correct Android system navigation integration.
+
+Avoid duplicate activities and unnecessarily rebuilding screens.
+
+Prevent conflicts between horizontal tab gestures, image carousels, and native Android edge-back gestures.
+
+---
+
+## 34. COMPLETE FUNCTIONAL INTEGRITY
+
+Every interactive component must perform its intended function.
+
+This includes:
+
+- Buttons.
+- Dashboard cards.
+- Search fields.
+- Search results.
+- Tabs.
+- Navigation icons.
+- Forms.
+- Dialogs.
+- Filters.
+- Gesture interactions.
+- Download controls.
+- Upload controls.
+- Notifications.
+
+Do not create decorative buttons that have no actual functionality.
+
+Do not present simulated backend functionality as production functionality.
+
+If a feature requires unavailable backend credentials or external configuration, clearly identify the dependency and its implementation status.
+
+---
+
+## 35. COMPREHENSIVE BUG DETECTION AND FIXING
+
+Inspect the complete project for all existing and potential issues.
+
+### UI Issues
+
+- Invisible icons.
+- Incorrect colors.
+- Unreadable typography.
+- Overlapping components.
+- Incorrect margins.
+- Misaligned cards.
+- Clipped content.
+- Broken layouts.
+- Navigation bar overlap.
+- Keyboard-related problems.
+- Theme-related issues.
+
+### Navigation Issues
+
+- Back gesture failures.
+- Incorrect back stack behavior.
+- Duplicate activities.
+- Unexpected login redirects.
+- Accidental logout.
+- Lost screen state.
+- Gesture conflicts.
+- Broken bottom navigation.
+- Incorrect tab behavior.
+- Unsaved form data loss.
+
+### Search Issues
+
+- Incorrect search results.
+- Slow search performance.
+- Duplicate results.
+- Missing results.
+- Incorrect filtering.
+- Unauthorized data exposure.
+- Search history privacy problems.
+- Excessive backend requests.
+
+### Functional Issues
+
+- Broken buttons.
+- Incomplete workflows.
+- Invalid submissions.
+- Incorrect attendance calculations.
+- Incorrect quiz scoring.
+- Incorrect examination calculations.
+- Duplicate records.
+- Authentication failures.
+
+### Technical Issues
+
+- Application crashes.
+- Runtime exceptions.
+- NullPointerExceptions.
+- Memory leaks.
+- Gradle failures.
+- Dependency conflicts.
+- Missing resources.
+- Invalid XML.
+- Manifest errors.
+- Lifecycle problems.
+- Main-thread blocking operations.
+- Network failures.
+
+Fix detected problems directly in the source code.
+
+Maintain a bug-fixing report containing the issue, root cause, applied solution, and verification status.
+
+Do not merely report problems without implementing fixes where possible.
+
+---
+
+## 36. BACKEND, DATABASE AND DATA INTEGRITY
+
+Preserve existing working backend integrations where possible.
+
+If Firebase is used, inspect:
+
+- Firebase Authentication.
+- Firestore or Realtime Database.
+- Firebase Storage.
+- Cloud Messaging.
+- Database security rules.
+- Storage security rules.
+- User-role relationships.
+- Query efficiency.
+- Search indexing.
+- Data synchronization.
+
+Ensure:
+
+- Accurate data storage.
+- Reliable data retrieval.
+- Appropriate relationships.
+- Secure authorization.
+- Efficient searching.
+- Prevention of duplicate records.
+- Secure file handling.
+- Graceful network error handling.
+- Correct data synchronization.
+
+Do not make destructive changes to production data.
+
+Use isolated development and testing data when possible.
+
+---
+
+## 37. SECURITY AND STUDENT PRIVACY
+
+Security is a mandatory requirement because the application may handle sensitive educational records and information belonging to minors.
+
+Implement or verify:
+
+- Secure authentication.
+- Backend-enforced authorization.
+- Role-based access control.
+- Secure session management.
+- Secure logout.
+- Input validation.
+- HTTPS communication.
+- Secure uploads.
+- Appropriate storage permissions.
+- Minimal Android permissions.
+- Protection of academic records.
+- Protection of private conversations.
+- Search result access restrictions.
+- Safe local caching.
+- Appropriate clearing of private information on logout.
+
+Prevent:
+
+- Unauthorized access to student records.
+- Unauthorized administrator operations.
+- Access to unrelated children's information.
+- Exposure of passwords.
+- Exposure of privileged credentials.
+- Leakage of protected information through search or notification previews.
+
+Never store plaintext passwords or privileged backend credentials in the client application.
+
+---
+
+## 38. RESPONSIVE DESIGN AND ACCESSIBILITY
+
+Ensure compatibility with different:
+
+- Smartphone screen sizes.
+- Display resolutions.
+- Screen densities.
+- Android versions.
+- Font scaling settings.
+- Display cutouts.
+- Gesture navigation modes.
+- Traditional button navigation modes.
+- System themes.
+
+Use proper dp and sp units.
+
+Handle system window insets, keyboard visibility, scrolling, and edge-to-edge layouts appropriately.
+
+Ensure:
+
+- High-contrast icons.
+- Readable text.
+- Accessible labels.
+- Minimum 48dp interactive touch targets.
+- Clear focus states.
+- No overlapping content.
+- No clipped layouts.
+- No content hidden behind system bars.
+
+Do not make gestures the only way to access essential functionality.
+
+Provide visible and accessible controls for critical actions.
+
+---
+
+## 39. PERFORMANCE OPTIMIZATION
+
+Optimize the application for smooth daily use.
+
+Focus on:
+
+- Fast startup.
+- Responsive navigation.
+- Efficient global search.
+- Debounced search queries.
+- Efficient RecyclerView implementations.
+- Optimized image loading.
+- Appropriate caching.
+- Reduced memory consumption.
+- Reduced network requests.
+- Efficient backend queries.
+- Background execution of expensive operations.
+- Correct lifecycle management.
+- Smooth animations.
+- Efficient screen-state restoration.
+
+Avoid unnecessarily heavy dependencies and large image resources.
+
+Provide consistent loading indicators, empty states, retry options, and meaningful error messages.
+
+Handle weak or unavailable internet connections gracefully.
+
+---
+
+## 40. ANDROID COMPATIBILITY AND BUILD RELIABILITY
+
+Ensure compatibility with Android Studio and modern Android devices.
+
+Verify:
+
+- Gradle configuration.
+- Android Gradle Plugin compatibility.
+- Java version compatibility.
+- SDK configuration.
+- Dependency compatibility.
+- AndroidManifest.
+- Resource compilation.
+- Modern Android permissions.
+- Native gesture navigation.
+- Predictive back behavior.
+- Edge-to-edge compatibility.
+- Android lifecycle behavior.
+
+Ensure compatibility with devices using 16 KB memory pages.
+
+If native libraries are included, verify applicable ELF segment and APK alignment requirements.
+
+Do not simply suppress compatibility warnings.
+
+Generate a working debug APK if the available build environment supports Android compilation.
+
+---
+
+## 41. COMPLETE TESTING AND QUALITY ASSURANCE
+
+Perform comprehensive testing after development.
+
+### Visual Testing
+
+Test:
+
+- Every screen.
+- Every icon.
+- Typography.
+- Colors.
+- Card alignment.
+- Button appearance.
+- Search interface.
+- Navigation states.
+- Responsive layouts.
+
+### Search Testing
+
+Test:
+
+- Complete keyword searches.
+- Partial keyword searches.
+- Case-insensitive searches.
+- Empty queries.
+- No-result queries.
+- Search suggestions.
+- Search history.
+- Category filtering.
+- Direct result navigation.
+- Unauthorized record searches.
+- Offline and network error behavior.
+
+### Gesture and Navigation Testing
+
+Test:
+
+- Left-edge back gesture.
+- Right-edge back gesture.
+- Traditional Back button.
+- Toolbar back arrow.
+- Predictive back behavior on supported devices.
+- Navigation history.
+- Scroll position restoration.
+- Tab state restoration.
+- Keyboard dismissal.
+- Dialog dismissal.
+- Swipeable tabs.
+- Full-screen image navigation.
+- Pull-to-refresh.
+- Unsaved changes warnings.
+- Active quiz exit behavior.
+
+### Functional Testing
+
+Test all implemented workflows, including:
+
+- Authentication.
+- Dashboard.
+- Announcements.
+- Attendance.
+- Academic resources.
+- Quizzes.
+- Examination results.
+- Admissions.
+- Messaging.
+- Directory.
+- Gallery.
+- Administration.
+- Notifications.
+- File downloads.
+- File uploads.
+
+### Security Testing
+
+Verify:
+
+- Authentication.
+- Role-based access.
+- Backend authorization.
+- Protected student records.
+- Search privacy.
+- Administrative restrictions.
+- Secure session handling.
+
+### Build Testing
+
+Perform available:
+
+- Clean Gradle build.
+- Compilation verification.
+- Android lint checks.
+- Unit tests.
+- Instrumentation tests.
+- APK generation.
+- APK installation.
+- Application startup testing.
+- 16 KB compatibility verification.
+
+Do not claim that a test passed unless it was actually performed.
+
+Distinguish static code inspection from automated testing, browser prototype testing, emulator testing, and physical Android device testing.
+
+---
+
+## 42. INTERACTIVE DEMO BEFORE FINAL DEVELOPMENT
+
+Before completing the full native Android implementation, create an updated interactive mobile application demo based on the complete requirements.
+
+The demo must demonstrate:
+
+- Professional welcome screen.
+- Login and role selection.
+- Premium dashboard.
+- Global search.
+- Categorized search results.
+- Search result navigation.
+- Notice Board.
+- Attendance tracker.
+- Smart syllabus.
+- Smart quiz.
+- Teacher-parent chat.
+- Admission workflow.
+- Examination results.
+- Student and alumni directory.
+- Events gallery.
+- Administrator portal.
+- Profile and settings.
+- Bottom navigation.
+- Swipeable tabs.
+- Pull-to-refresh interaction.
+- Back navigation history.
+- Unsaved changes warnings.
+- Smooth screen transitions.
+
+Use realistic but clearly labeled sample data for the prototype.
+
+Where the demo runs in a browser, simulate gesture interactions appropriately without claiming that native Android system gestures have been verified.
+
+The demonstration must be interactive, visually polished, and representative of the intended final application.
+
+Present the updated demo for review before proceeding with major native development decisions.
+
+An HTML prototype is acceptable for this initial preview only. It must not replace the final Java/XML Android application.
+
+---
+
+## 43. DEVELOPMENT WORKFLOW
+
+Follow this structured development process:
+
+### Phase 1 — Requirements Analysis
+
+Analyze the existing project, images, recordings, previous demo, and updated requirements.
+
+### Phase 2 — Updated Interactive Prototype
+
+Create an improved interactive demo containing the new search, navigation, and gesture features.
+
+Present it for design review.
+
+### Phase 3 — Technical Audit
+
+Inspect the existing Android project and identify technical, functional, security, and compatibility issues.
+
+### Phase 4 — Design System
+
+Establish centralized themes, colors, typography, icons, layouts, and reusable components.
+
+### Phase 5 — Native Android UI Development
+
+Develop and redesign all required screens in Java and XML.
+
+### Phase 6 — Search and Navigation Implementation
+
+Implement global search, native back navigation, predictive back integration, state restoration, swipeable tabs, and pull-to-refresh.
+
+### Phase 7 — Functional and Backend Development
+
+Complete required features and database integrations.
+
+### Phase 8 — Security and Performance
+
+Strengthen security, privacy, reliability, and performance.
+
+### Phase 9 — Testing and Bug Fixing
+
+Test all implemented features, identify problems, and apply fixes.
+
+### Phase 10 — Final Build and Delivery
+
+Prepare the complete project, APK where successfully built, and supporting documentation.
+
+---
+
+## 44. FINAL DELIVERABLES
+
+Provide:
+
+1. Updated interactive application demo.
+2. Complete Android Studio project ZIP.
+3. Installable debug APK, if successfully built.
+4. Complete Java and XML source code.
+5. Redesigned UI resources.
+6. Professional vector icons.
+7. Global search implementation.
+8. Native gesture navigation implementation.
+9. Updated backend configurations where applicable.
+10. Database and storage security rules where applicable.
+11. Requirements checklist.
+12. Requirements implementation matrix.
+13. Voice recording requirements checklist.
+14. UI/UX improvement summary.
+15. Before-and-after screen comparisons where available.
+16. Complete bug-fixing report.
+17. Functional testing report.
+18. Search and navigation testing report.
+19. Security verification report.
+20. Build and Android compatibility report.
+21. Project setup and execution instructions.
+22. README documentation.
+23. Remaining limitations and external configuration requirements.
+
+All deliverables should be professionally organized.
+
+Do not fabricate APK files, test results, screenshots, or implementation claims.
+
+---
+
+## 45. STRICT NON-NEGOTIABLE REQUIREMENTS
+
+- Preserve existing working functionality.
+- Use Java and XML for the native Android application.
+- Follow the uploaded reference images.
+- Incorporate confirmed voice recording requirements.
+- Maintain consistent school branding.
+- Make every icon clearly visible.
+- Implement global smart search.
+- Support native Android edge-back gestures.
+- Support traditional Android Back navigation.
+- Integrate predictive back where supported.
+- Preserve relevant screen states.
+- Implement pull-to-refresh on appropriate screens.
+- Implement swipeable tabs where appropriate.
+- Provide unsaved changes protection.
+- Use smooth, professional transitions.
+- Respect accessibility and system preferences.
+- Do not leave non-functional buttons.
+- Do not expose private student information.
+- Do not add unnecessary paid services.
+- Do not introduce excessive complexity.
+- Do not unnecessarily change the existing technology stack.
+- Do not replace the final Android app with an HTML prototype.
+- Do not merely identify bugs; fix them wherever possible.
+- Do not suppress Android compatibility warnings without resolving their causes.
+- Do not claim successful testing without verification.
+
+Make reasonable professional design decisions when minor details are unspecified.
+
+Document important assumptions, missing credentials, unclear requirements, unresolved issues, and technical limitations.
+
+---
+
+## 46. FINAL ACCEPTANCE CRITERIA
+
+The application will be considered successfully developed when:
+
+- It closely follows the professional UI reference images.
+- It has a consistent premium design system.
+- All icons are clearly visible.
+- Global search returns relevant authorized results.
+- Search results navigate to the correct destinations.
+- Native Android back gestures work correctly.
+- Traditional Back navigation works correctly.
+- Predictive back integrates appropriately on supported devices.
+- Navigation history is maintained correctly.
+- Relevant screen state and scroll position are restored.
+- Pull-to-refresh works on applicable screens.
+- Swipeable tabs operate smoothly.
+- Unsaved changes are protected.
+- All required application modules work correctly.
+- Existing working functionality remains intact.
+- Private educational records are protected.
+- Identified bugs are resolved wherever possible.
+- Application performance is satisfactory.
+- The project builds successfully when required dependencies and tools are available.
+- Remaining limitations are transparently documented.
+
+---
+
+## FINAL OBJECTIVE
+
+Transform KDSS Kahuta into a premium, modern, institution-grade digital school ecosystem.
+
+The application must not only look visually impressive in screenshots but also feel professional during actual interaction.
+
+Every screen, button, icon, search result, animation, transition, gesture, and navigation action should demonstrate thoughtful design and reliable implementation.
+
+Prioritize:
+
+1. Accurate implementation of confirmed requirements.
+2. Functional reliability and security.
+3. Premium and visually appealing UI/UX.
+4. Clearly visible professional iconography.
+5. Global smart search.
+6. Native Android gesture navigation.
+7. Smooth and intuitive user experience.
+8. Performance and Android compatibility.
+9. Maintainable source code.
+10. Comprehensive testing and documentation.
+
+Begin by analyzing all available materials and generating the updated interactive application demo. After design review, proceed with the native Android application development using Java and XML.

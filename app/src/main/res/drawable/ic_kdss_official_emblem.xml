@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Outer Navy Circle Badge -->
+    <path
+        android:fillColor="#0E1B48"
+        android:pathData="M60,2 A58,58 0 1,1 60,118 A58,58 0 1,1 60,2 Z" />
+
+    <!-- Inner White Circle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,8 A52,52 0 1,1 60,112 A52,52 0 1,1 60,8 Z" />
+
+    <!-- Inner Navy Emblem Area -->
+    <path
+        android:fillColor="#0E1B48"
+        android:pathData="M60,14 A46,46 0 1,1 60,106 A46,46 0 1,1 60,14 Z" />
+
+    <!-- Open Book / Flag Graphic in Center -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,46 C45,42 55,42 60,46 C65,42 75,42 82,46 L82,72 C75,68 65,68 60,72 C55,68 45,68 38,72 Z" />
+
+    <!-- Crescent Moon inside book -->
+    <path
+        android:fillColor="#0E1B48"
+        android:pathData="M70,52 C72,52 74,54 73,57 C72,60 69,61 67,60 C69,58 69,53 70,52 Z" />
+
+    <!-- Text / Details simulation inside badge -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M44,82 L76,82 L76,86 L44,86 Z" />
+</vector>

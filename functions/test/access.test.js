@@ -1,0 +1,57 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+const {canRead,canWrite,allowedRow,attendanceSummary}=require('../access');
+const student={uid:'s1',role:'student',active:true,studentIds:['S1'],classIds:['C10'],subjectIds:[]};
+const parent={uid:'p1',role:'parent',active:true,studentIds:['S1','S3'],classIds:['C10','C3']};
+const teacher={uid:'t1',role:'teacher',active:true,classIds:['C10'],subjectIds:['Math']};
+const admin={uid:'a1',role:'admin',active:true,permissions:[]};const finance={...admin,permissions:['finance']};
+const own={id:'A1',studentId:'S1',classId:'C10',subjectId:'Math',published:true};const other={...own,studentId:'S2',classId:'C9'};
+const cases=[
+ ['student reads own attendance',true,()=>allowedRow(student,'attendance',own)],
+ ['student cannot read another student',false,()=>allowedRow(student,'attendance',other)],
+ ['parent reads linked child',true,()=>allowedRow(parent,'results',own)],
+ ['parent denied unrelated child',false,()=>allowedRow(parent,'results',other)],
+ ['student cannot read unpublished results',false,()=>allowedRow(student,'results',{...own,published:false})],
+ ['parent cannot read unpublished results',false,()=>allowedRow(parent,'results',{...own,published:false})],
+ ['teacher can read assigned class attendance',true,()=>allowedRow(teacher,'attendance',own)],
+ ['teacher denied unassigned class attendance',false,()=>allowedRow(teacher,'attendance',other)],
+ ['teacher denied unassigned subject results',false,()=>allowedRow(teacher,'results',{...own,subjectId:'Science'})],
+ ['teacher reads assigned subject results',true,()=>allowedRow(teacher,'results',own)],
+ ['teacher denied financial records',false,()=>canRead(teacher,'fees')],
+ ['student denied salary records',false,()=>canRead(student,'salaries')],
+ ['parent denied salary records',false,()=>canRead(parent,'salaries')],
+ ['ordinary admin denied salary records',false,()=>canRead(admin,'salaries')],
+ ['financial admin authorized',true,()=>canRead(finance,'salaries')],
+ ['ordinary admin denied fee edits',false,()=>canWrite(admin,'fees')],
+ ['financial admin authorized fee edits',true,()=>canWrite(finance,'fees')],
+ ['student cannot change marks',false,()=>canWrite(student,'results')],
+ ['parent cannot change marks',false,()=>canWrite(parent,'results')],
+ ['teacher can enter marks',true,()=>canWrite(teacher,'results')],
+ ['teacher cannot manage school staff',false,()=>canWrite(teacher,'staff')],
+ ['teacher cannot change fee records',false,()=>canWrite(teacher,'fees')],
+ ['guest sees published notice',true,()=>allowedRow(null,'notices',{published:true})],
+ ['guest denied draft notice',false,()=>allowedRow(null,'notices',{published:false})],
+ ['guest denied academic records',false,()=>canRead(null,'results')],
+ ['inactive student denied',false,()=>canRead({...student,active:false},'results')],
+ ['unknown role denied',false,()=>canRead({...student,role:'root'},'results')],
+ ['unknown module denied',false,()=>canRead(student,'__proto__')],
+ ['student may submit work',true,()=>canWrite(student,'submissions')],
+ ['parent may not submit work',false,()=>canWrite(parent,'submissions')],
+ ['student may not create assignments',false,()=>canWrite(student,'assignments')],
+ ['teacher may create assignments',true,()=>canWrite(teacher,'assignments')],
+ ['admin cannot create assignments',false,()=>canWrite(admin,'assignments')],
+ ['student reads own class',true,()=>allowedRow(student,'classes',{id:'C10'})],
+ ['student denied other class',false,()=>allowedRow(student,'classes',{id:'C9'})],
+ ['teacher reads assigned subject',true,()=>allowedRow(teacher,'subjects',{id:'Math',classId:'C10'})],
+ ['teacher denied other subject',false,()=>allowedRow(teacher,'subjects',{id:'Physics',classId:'C10'})],
+ ['leave requests isolated by owner',false,()=>allowedRow(student,'leave',{ownerUid:'s2'})],
+ ['leave owner allowed',true,()=>allowedRow(student,'leave',{ownerUid:'s1'})],
+ ['parent sees linked conversation',true,()=>allowedRow(parent,'messages',{senderUid:'t1',recipientUid:'p1',studentId:'S1',classId:'C10'})],
+ ['parent denied unrelated conversation',false,()=>allowedRow(parent,'messages',{senderUid:'t1',recipientUid:'p2',studentId:'S1',classId:'C10'})],
+ ['parent denied unlinked child conversation',false,()=>allowedRow(parent,'messages',{senderUid:'t1',recipientUid:'p1',studentId:'S2',classId:'C10'})],
+ ['teacher denied conversation outside assigned class',false,()=>allowedRow(teacher,'messages',{senderUid:'t1',recipientUid:'p1',studentId:'S2',classId:'C9'})],
+ ['student denied teacher-parent chats',false,()=>canRead(student,'messages')],
+ ['admin denied teacher-parent chats',false,()=>canRead(admin,'messages')],
+];
+for(const [name,want,fn] of cases)test(name,()=>assert.equal(fn(),want));
+test('attendance excludes holidays and rounds percentage',()=>assert.deepEqual(attendanceSummary([...Array(47).fill({status:'present'}),...Array(3).fill({status:'absent'}),{status:'holiday'}]),{present:47,absent:3,percent:94}));
+test('missing data is not zero percent',()=>assert.equal(attendanceSummary([]).percent,null));
