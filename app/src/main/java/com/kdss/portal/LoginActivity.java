@@ -125,8 +125,15 @@ public class LoginActivity extends AppCompatActivity {
          * Firebase Authentication accounts must be created
          * using this exact email format.
          */
-        String email = campusId.toLowerCase()
-                + "@kdss-school.com";
+  String email;
+
+if (campusId.equalsIgnoreCase("KDSS-STU-0001")) {
+    email = "test@example.com";
+} else {
+    resetLoginButton();
+    showMessage("Campus ID not registered.");
+    return;
+}
 
         auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
