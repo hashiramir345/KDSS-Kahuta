@@ -10,12 +10,10 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.firebase.functions.FirebaseFunctionsException;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.functions.FirebaseFunctions;
-
-import java.util.HashMap;
-import java.util.Map;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -25,7 +23,8 @@ public class LoginActivity extends AppCompatActivity {
     private EditText etPassword;
     private Button btnLogin;
 
-    private FirebaseFunctions functions;
+    private FirebaseAuth auth;
+    private FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +39,14 @@ public class LoginActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_login);
 
+        rgRole = findViewById(R.id.rgRoleSelection);
+        etUserId = findViewById(R.id.etLoginUserId);
+        etPassword = findViewById(R.id.etLoginPassword);
+        btnLogin = findViewById(R.id.btnLoginSubmit);
+
+        auth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
+
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(
                 findViewById(android.R.id.content),
                 (v, i) -> {
@@ -53,13 +60,6 @@ public class LoginActivity extends AppCompatActivity {
                     return i;
                 }
         );
-
-        rgRole = findViewById(R.id.rgRoleSelection);
-        etUserId = findViewById(R.id.etLoginUserId);
-        etPassword = findViewById(R.id.etLoginPassword);
-        btnLogin = findViewById(R.id.btnLoginSubmit);
-
-        functions = FirebaseFunctions.getInstance("us-central1");
 
         findViewById(R.id.btnPublicAdmission).setOnClickListener(v ->
                 startActivity(
@@ -96,41 +96,39 @@ public class LoginActivity extends AppCompatActivity {
     private void loginWithCampusId() {
 
         String selectedRole = getSelectedRole();
-        FirebaseAuth.getInstance().signOut();
+
         String campusId = etUserId.getText().toString()
                 .trim().toUpperCase();
 
         String password = etPassword.getText().toString();
 
+        if (selectedRole.isEmpty()) {
+            showMessage("Please select your account role.");
+            return;
+        }
+
         if (campusId.isEmpty() || password.isEmpty()) {
-            Toast.makeText(
-                    this,
-                    "Please enter Campus ID and Password.",
-                    Toast.LENGTH_SHORT
-            ).show();
+            showMessage("Please enter Campus ID and Password.");
             return;
         }
 
         if (password.length() > 128) {
-            Toast.makeText(
-                    this,
-                    "Invalid login details.",
-                    Toast.LENGTH_SHORT
-            ).show();
+            showMessage("Invalid login details.");
             return;
         }
 
         btnLogin.setEnabled(false);
         btnLogin.setText("Please wait...");
 
+        /*
+         * This example uses a deterministic email alias.
+         * Firebase Authentication accounts must be created
+         * using this exact email format.
+         */
+        String email = campusId.toLowerCase()
+                + "@kdss-school.com";
 
-        Map<String, Object> data = new HashMap<>();
-        data.put("campusId", campusId);
-        data.put("password", password);
-
-
-        functions.getHttpsCallable("loginWithCampusId")
-                .call(data)
+        auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
 
                     if (!task.isSuccessful()) {
@@ -138,59 +136,74 @@ public class LoginActivity extends AppCompatActivity {
                         return;
                     }
 
-                    Object result = task.getResult().getData();
+                    FirebaseUser user = auth.getCurrentUser();
 
-                    if (!(result instanceof Map)) {
+                    if (user == null) {
                         resetLoginButton();
-                        showMessage("Invalid server response.");
+                        showMessage("Authentication session unavailable.");
                         return;
                     }
 
-                    Map<?, ?> response = (Map<?, ?>) result;
+                    String uid = user.getUid();
 
-                    String customToken =
-                            String.valueOf(response.get("customToken"));
+                    db.collection("users")
+                            .document(uid)
+                            .get()
+                            .addOnCompleteListener(this, profileTask -> {
 
-                    String backendRole =
-                            String.valueOf(response.get("role"));
-
-                    String userName =
-                            String.valueOf(response.get("name"));
-
-                    String sessionRole = convertRole(backendRole);
-
-                    if (customToken.isEmpty()
-                            || customToken.equals("null")
-                            || sessionRole.isEmpty()
-                            || !sessionRole.equals(selectedRole)) {
-
-                        resetLoginButton();
-                        showMessage("Account role does not match selection.");
-                        return;
-                    }
-
-                    FirebaseAuth.getInstance()
-                            .signInWithCustomToken(customToken)
-                            .addOnCompleteListener(this, authTask -> {
-
-                                if (!authTask.isSuccessful()) {
-                                    resetLoginButton();
-                                    showLoginError(authTask.getException());
+                                if (!profileTask.isSuccessful()) {
+                                    auth.signOut();
+                                    showLoginError(profileTask.getException());
                                     return;
                                 }
 
-                                com.google.firebase.auth.FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-                                if(currentUser==null){resetLoginButton();showMessage("Authentication session unavailable.");return;}
-                                String firebaseUid = currentUser.getUid();
+                                DocumentSnapshot document =
+                                        profileTask.getResult();
+
+                                if (document == null || !document.exists()) {
+                                    auth.signOut();
+                                    resetLoginButton();
+                                    showMessage("User profile not found.");
+                                    return;
+                                }
+
+                                String savedCampusId =
+                                        document.getString("campusId");
+
+                                String backendRole =
+                                        document.getString("role");
+
+                                String userName =
+                                        document.getString("name");
+
+                                Boolean active =
+                                        document.getBoolean("active");
+
+                                String sessionRole =
+                                        convertRole(backendRole);
+
+                                if (savedCampusId == null
+                                        || !savedCampusId.equalsIgnoreCase(campusId)
+                                        || !Boolean.TRUE.equals(active)
+                                        || sessionRole.isEmpty()
+                                        || !sessionRole.equals(selectedRole)) {
+
+                                    auth.signOut();
+                                    resetLoginButton();
+                                    showMessage("Account details or selected role do not match.");
+                                    return;
+                                }
 
                                 sessionManager.saveFirebaseSession(
                                         sessionRole,
-                                        firebaseUid,
+                                        uid,
                                         campusId,
-                                        userName
+                                        userName != null ? userName : "KDSS User"
                                 );
 
-                                showMessage("Welcome " + userName + "!");
+                                showMessage("Welcome "
+                                        + (userName != null ? userName : "KDSS User")
+                                        + "!");
 
                                 navigateToRolePortal();
                             });
@@ -246,35 +259,11 @@ public class LoginActivity extends AppCompatActivity {
 
         resetLoginButton();
 
-        if (exception != null) {
-
-            android.util.Log.e(
-                    "KDSS_LOGIN",
-                    "Login error details:",
-                    exception
-            );
-
-            if (exception instanceof FirebaseFunctionsException) {
-
-                FirebaseFunctionsException e =
-                        (FirebaseFunctionsException) exception;
-
-                android.util.Log.e(
-                        "KDSS_LOGIN",
-                        "Function error code: " + e.getCode()
-                );
-
-                android.util.Log.e(
-                        "KDSS_LOGIN",
-                        "Function error details: " + e.getDetails()
-                );
-
-                android.util.Log.e(
-                        "KDSS_LOGIN",
-                        "Function error message: " + e.getMessage()
-                );
-            }
-        }
+        android.util.Log.e(
+                "KDSS_LOGIN",
+                "Login error:",
+                exception
+        );
 
         showMessage(
                 exception != null && exception.getMessage() != null
