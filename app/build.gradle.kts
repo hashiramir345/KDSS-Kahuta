@@ -28,6 +28,9 @@ dependencies {
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     implementation("androidx.viewpager2:viewpager2:1.1.0")
     implementation("androidx.biometric:biometric:1.1.0")
+implementation(platform("com.google.firebase:firebase-bom:YOUR_EXISTING_VERSION"))
+implementation("com.google.firebase:firebase-auth")
+implementation("com.google.firebase:firebase-firestore")
 
     // Firebase platform and services
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
