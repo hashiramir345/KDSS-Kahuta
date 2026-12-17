@@ -13,17 +13,17 @@ android {
         versionName = "3.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    buildFeatures { buildConfig = true }
-    buildTypes {
-        debug {
-            val host = providers.gradleProperty("kdssEmulatorHost").orElse("").get()
-            require(host.isEmpty() || host.matches(Regex("[A-Za-z0-9.:-]+"))) { "Invalid emulator host" }
-            buildConfigField("String", "EMULATOR_HOST", "\"$host\"")
-        }
-        release {
-            buildConfigField("String", "EMULATOR_HOST", "\"\"")
-        }
+buildFeatures { buildConfig = true }
+buildTypes {
+    debug {
+        val host = providers.gradleProperty("kdssEmulatorHost").orElse("").get()
+        require(host.isEmpty() || host.matches(Regex("[A-Za-z0-9.:-]+"))) { "Invalid emulator host" }
+        buildConfigField("String", "EMULATOR_HOST", "\"$host\"")
     }
+    release {
+        buildConfigField("String", "EMULATOR_HOST", "\"\"")
+    }
+}
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
