@@ -1,4 +1,3 @@
-
 package com.kdss.portal;
 
 import android.content.Intent;
@@ -69,8 +68,7 @@ public class LoginActivity extends AppCompatActivity {
                 )
         );
 
-        String preSelectedRole =
-                getIntent().getStringExtra("selected_role");
+        String preSelectedRole = getIntent().getStringExtra("selected_role");
 
         if (preSelectedRole != null) {
             if (preSelectedRole.equals(SessionManager.ROLE_PARENT)) {
@@ -125,15 +123,20 @@ public class LoginActivity extends AppCompatActivity {
          * Firebase Authentication accounts must be created
          * using this exact email format.
          */
-  String email;
+        String email;
 
-if (campusId.equalsIgnoreCase("KDSS-STU-0001")) {
-    email = "test@example.com";
-} else {
-    resetLoginButton();
-    showMessage("Campus ID not registered.");
-    return;
-}
+        switch (campusId) {
+            case "STU-101":
+            case "TCH-201":
+            case "PARENT":
+            case "ADM-001":
+                email = campusId.toLowerCase(java.util.Locale.ROOT) + "@example.test";
+                break;
+            default:
+                resetLoginButton();
+                showMessage("Campus ID not registered.");
+                return;
+        }
 
         auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
@@ -164,8 +167,7 @@ if (campusId.equalsIgnoreCase("KDSS-STU-0001")) {
                                     return;
                                 }
 
-                                DocumentSnapshot document =
-                                        profileTask.getResult();
+                                DocumentSnapshot document = profileTask.getResult();
 
                                 if (document == null || !document.exists()) {
                                     auth.signOut();
@@ -174,20 +176,11 @@ if (campusId.equalsIgnoreCase("KDSS-STU-0001")) {
                                     return;
                                 }
 
-                                String savedCampusId =
-                                        document.getString("campusId");
-
-                                String backendRole =
-                                        document.getString("role");
-
-                                String userName =
-                                        document.getString("name");
-
-                                Boolean active =
-                                        document.getBoolean("active");
-
-                                String sessionRole =
-                                        convertRole(backendRole);
+                                String savedCampusId = document.getString("campusId");
+                                String backendRole = document.getString("role");
+                                String userName = document.getString("name");
+                                Boolean active = document.getBoolean("active");
+                                String sessionRole = convertRole(backendRole);
 
                                 if (savedCampusId == null
                                         || !savedCampusId.equalsIgnoreCase(campusId)
